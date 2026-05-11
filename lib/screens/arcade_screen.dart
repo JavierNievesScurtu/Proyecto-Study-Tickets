@@ -137,6 +137,7 @@ class _ArcadeScreenState extends State<ArcadeScreen> {
                                       ),
                                     ),
 
+                                    // separación
                                     const SizedBox(height: 12),
 
                                     // CONTADOR DE TICKETS DORADOS
