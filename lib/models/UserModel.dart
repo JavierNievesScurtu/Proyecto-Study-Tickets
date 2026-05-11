@@ -13,7 +13,7 @@ class UserModel {
     this.goldenTickets = 0,
   });
 
-  // convertimos el Usuario que nos llega de la base de datos a objeto
+  // convertimos el usuario que nos llega de la base de datos a objeto
   factory UserModel.fromJson(Map<String, dynamic> json) {
     return UserModel(
       id: json['id'] ?? '',
