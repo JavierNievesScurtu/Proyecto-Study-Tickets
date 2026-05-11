@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "535693238382",
+    "project_id": "study-tickets",
+    "storage_bucket": "study-tickets.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:535693238382:android:1b8ce9a3776e9e1790867f",
+        "android_client_info": {
+          "package_name": "com.example.study_tickets"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBHOEaEWFo8UbOJ3BRmGHudG764AQ27iSw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
