@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+
   group("Pruebas de Lógica de Negocio", () {
 
     test("Validación de saldo: No debe permitir compra si faltan tickets", () {
