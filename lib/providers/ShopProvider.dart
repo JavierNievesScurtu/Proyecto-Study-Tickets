@@ -218,6 +218,7 @@ class ShopProvider extends ChangeNotifier {
         .update({"golden_tickets": newGoldenTicketsTotal});
 
     // Actualizamos localmente
+
     _currentUser = UserModel(
       id: _currentUser!.id,
       email: _currentUser!.email,
