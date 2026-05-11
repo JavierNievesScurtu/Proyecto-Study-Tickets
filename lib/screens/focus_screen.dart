@@ -254,7 +254,7 @@ class _FocusScreenState extends State<FocusScreen> {
 
     setState(() {
       _totalSeconds = 0;
-      _maxTime = 0; // También reiniciamos el círculo
+      _maxTime = 0; //También reiniciamos el círculo
       _originalSeconds = 0;
       addTimeActive = true;
       // Al resetear (tiempo 0), volvemos a mostrar una frase motivadora
