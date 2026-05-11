@@ -209,7 +209,6 @@ class ShopProvider extends ChangeNotifier {
     if (idCurrentUser == null || _currentUser == null || _currentUser!.goldenTickets <= 0) {
       return false;
     }
-
     int newGoldenTicketsTotal = _currentUser!.goldenTickets - 1;
 
     // Actualizamos Firebase
