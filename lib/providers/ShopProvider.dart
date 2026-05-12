@@ -60,11 +60,11 @@ class ShopProvider extends ChangeNotifier {
     // además esté nos da la ID (el hueco) donde después meteremos el producto
     DocumentReference documentReference = FirebaseFirestore.instance
         .collection("users")
-        // cogemos el usuario con el id del ususario actual
+    // cogemos el usuario con el id del ususario actual
         .doc(idUser)
-        // de ese usuario cogemos sus productos
+    // de ese usuario cogemos sus productos
         .collection("products")
-        // creamos un nuevo producto
+    // creamos un nuevo producto
         .doc();
 
     // una vez tenemos su id (hueco), creamos el producto
@@ -108,9 +108,8 @@ class ShopProvider extends ChangeNotifier {
 
     int newQuantityTickstes = currentUser!.totalTickets - product.price;
 
-    // Corregido: el campo debe ser "total_tickets" como en tu modelo
     await FirebaseFirestore.instance.collection("users").doc(idCurrentUser).update({
-      "total_tickets": newQuantityTickstes,
+      "totalTickets": newQuantityTickstes,
     });
 
     // actualizamos los datos del usuario
@@ -119,6 +118,8 @@ class ShopProvider extends ChangeNotifier {
       email: currentUser!.email,
       totalTickets: newQuantityTickstes,
       minutesToWinTickets: currentUser!.minutesToWinTickets,
+      goldenTickets: currentUser!.goldenTickets,
+      stickersCollection: currentUser!.stickersCollection,
     );
 
     notifyListeners();
@@ -153,6 +154,8 @@ class ShopProvider extends ChangeNotifier {
       email: currentUser!.email,
       totalTickets: currentUser!.totalTickets,
       minutesToWinTickets: newMinutes,
+      goldenTickets: currentUser!.goldenTickets,
+      stickersCollection: currentUser!.stickersCollection,
     );
 
     notifyListeners();
@@ -165,7 +168,7 @@ class ShopProvider extends ChangeNotifier {
     int newTotal = _currentUser!.totalTickets + cantidad;
 
     // Actualizamos en Firebase
-    await FirebaseFirestore.instance.collection("users").doc(idCurrentUser).update({"total_tickets": newTotal});
+    await FirebaseFirestore.instance.collection("users").doc(idCurrentUser).update({"totalTickets": newTotal});
 
     // Actualizamos el usuario en local para que todas las pantallas se refresquen
     _currentUser = UserModel(
@@ -173,6 +176,8 @@ class ShopProvider extends ChangeNotifier {
       email: _currentUser!.email,
       totalTickets: newTotal,
       minutesToWinTickets: _currentUser!.minutesToWinTickets,
+      goldenTickets: _currentUser!.goldenTickets,
+      stickersCollection: _currentUser!.stickersCollection,
     );
 
     notifyListeners();
@@ -184,13 +189,13 @@ class ShopProvider extends ChangeNotifier {
   Future<void> addGoldenTicket() async {
     if (idCurrentUser == null || _currentUser == null) return;
 
-    int newTotalGoldenTickets = (_currentUser!.goldenTickets ?? 0) + 1;
+    int newTotalGoldenTickets = (_currentUser!.goldenTickets) + 1;
 
     // Actualizamos en Firebase
     await FirebaseFirestore.instance
         .collection("users")
         .doc(idCurrentUser)
-        .update({"golden_tickets": newTotalGoldenTickets});
+        .update({"goldenTickets": newTotalGoldenTickets});
 
     // Actualizamos el objeto local
     _currentUser = UserModel(
@@ -198,7 +203,8 @@ class ShopProvider extends ChangeNotifier {
       email: _currentUser!.email,
       totalTickets: _currentUser!.totalTickets,
       minutesToWinTickets: _currentUser!.minutesToWinTickets,
-      goldenTickets: newTotalGoldenTickets, // Pasamos el nuevo valor
+      goldenTickets: newTotalGoldenTickets,
+      stickersCollection: _currentUser!.stickersCollection,
     );
 
     notifyListeners();
@@ -215,7 +221,7 @@ class ShopProvider extends ChangeNotifier {
     await FirebaseFirestore.instance
         .collection("users")
         .doc(idCurrentUser)
-        .update({"golden_tickets": newGoldenTicketsTotal});
+        .update({"goldenTickets": newGoldenTicketsTotal});
 
     // Actualizamos localmente
 
@@ -225,9 +231,33 @@ class ShopProvider extends ChangeNotifier {
       totalTickets: _currentUser!.totalTickets,
       minutesToWinTickets: _currentUser!.minutesToWinTickets,
       goldenTickets: newGoldenTicketsTotal,
+      stickersCollection: _currentUser!.stickersCollection,
     );
 
     notifyListeners();
     return true;
+  }
+
+  Future<void> refreshUser() async {
+    if (idCurrentUser == null) return;
+
+    try {
+      // Buscamos los datos actualizados a Firestore
+      var userDocument = await FirebaseFirestore.instance
+          .collection("users")
+          .doc(idCurrentUser)
+          .get();
+
+      if (userDocument.exists) {
+        // Actualizamos los datos del usuario actual por sus datos ya actualzados en la abse de datos
+        Map<String, dynamic> data = userDocument.data()!;
+        _currentUser = UserModel.fromJson(data);
+
+        // Avisamos a la pantalla Arcade de que los tickets han cambiado
+        notifyListeners();
+      }
+    } catch (e) {
+      print("Error al refrescar usuario: $e");
+    }
   }
 }
