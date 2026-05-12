@@ -46,6 +46,7 @@ dependencies:
   audioplayers: ^5.2.1 # para meter sonidos
   flutter_colorpicker: ^1.1.0
   flutter_local_notifications: ^17.0.0 # para notificar cuando esté fuera de la app
+  cloud_functions: ^5.6.2
 
 dev_dependencies:
   flutter_test:
