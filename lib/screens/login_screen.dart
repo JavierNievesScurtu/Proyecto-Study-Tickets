@@ -2,12 +2,10 @@ import 'package:email_validator/email_validator.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:provider/provider.dart';
+import 'package:study_tickets/providers/ShopProvider.dart';
 
 class LoginScreen extends StatefulWidget {
-  // funcion para indicar que el usuario está ya logeado (definida en clase main)
-  // la recibimos justo abajo
-  // VoidCallback loginUser;
-  // LoginScreen({super.key, required this.loginUser});
   const LoginScreen({super.key});
 
   @override
@@ -16,7 +14,6 @@ class LoginScreen extends StatefulWidget {
 
 class _LoginScreenState extends State<LoginScreen> {
   final _formKey = GlobalKey<FormState>();
-
   late TextEditingController _emailController;
   late TextEditingController _passwordController;
 
@@ -36,201 +33,206 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
+    // Obtenemos el provider para usarlo en los botones
+    final shopProvider = Provider.of<ShopProvider>(context, listen: false);
+
     return SafeArea(
       child: Scaffold(
-        backgroundColor: Colors.yellow[100],
-        body: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 20.0, vertical: 10.0),
+        backgroundColor: Colors.white,
+        body: Center(
           child: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(horizontal: 30.0),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Image.asset("assets/images/logo.png", height: 200),
-
-                SizedBox(height: 10),
-
+                Image.asset("assets/images/logo.png", height: 180),
+                const SizedBox(height: 25),
                 Text(
-                  "¡Bienvenido Study Tickets!",
+                  "Study Tickets",
                   style: TextStyle(
                     fontWeight: FontWeight.bold,
-                    fontSize: 30,
-                    color: Colors.blueAccent[600],
+                    fontSize: 42,
+                    color: Colors.redAccent[700],
                   ),
                 ),
-
-                SizedBox(height: 10),
-
+                const SizedBox(height: 12),
                 Text(
                   "Antes de empezar, introduzca sus datos:",
-                  style: TextStyle(fontSize: 16, color: Colors.black),
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 20, color: Colors.grey[800]),
                 ),
-
-                SizedBox(height: 14),
-
+                const SizedBox(height: 35),
                 Form(
                   key: _formKey,
                   child: Column(
                     children: [
-                      // campo email
                       TextFormField(
                         controller: _emailController,
-
-                        // texto al escribir
-                        style: TextStyle(color: Colors.white, fontSize: 14),
-
+                        style: const TextStyle(color: Colors.black, fontSize: 18),
                         decoration: InputDecoration(
-                          label: Text("Email de contacto"),
-                          // borde
+                          label: const Text("Email de contacto"),
+                          prefixIcon: const Icon(Icons.email_outlined, color: Colors.redAccent, size: 24),
                           enabledBorder: OutlineInputBorder(
-                            borderSide: BorderSide(color: Colors.white),
+                            borderRadius: BorderRadius.circular(12),
+                            borderSide: BorderSide(color: Colors.grey[300]!),
                           ),
-
-                          // color de la casilla
                           filled: true,
-                          fillColor: Colors.black,
-
-                          // texto de guia (label)
-                          labelStyle: TextStyle(
-                            color: Colors.grey[300],
-                            fontSize: 14,
+                          fillColor: Colors.grey[50],
+                          labelStyle: TextStyle(color: Colors.grey[600], fontSize: 18),
+                          focusedBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(12),
+                            borderSide: const BorderSide(color: Colors.redAccent, width: 2),
                           ),
-
-                          // linea de abajo al escribir
-                          focusedBorder: UnderlineInputBorder(
-                            borderSide: BorderSide(color: Colors.red),
-                          ),
+                          errorStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                          errorMaxLines: 2,
                         ),
                         validator: (value) {
                           if (value == null || !EmailValidator.validate(value)) {
-                            return "Por favor, es necesario que agrege un email válido";
+                            return "Por favor, agrege un correo válido";
                           }
                           return null;
                         },
                       ),
-
-                      SizedBox(height: 30),
-
-                      // campo contraseña
+                      const SizedBox(height: 25),
                       TextFormField(
                         controller: _passwordController,
-
-                        // texto al escribir
-                        style: TextStyle(color: Colors.white, fontSize: 14),
-
-                        // no ver contraseña
+                        style: const TextStyle(color: Colors.black, fontSize: 18),
                         obscureText: true,
-
                         decoration: InputDecoration(
-                          label: Text("Contraseña"),
-                          // borde
+                          label: const Text("Contraseña"),
+                          prefixIcon: const Icon(Icons.lock_outline, color: Colors.redAccent, size: 24),
                           enabledBorder: OutlineInputBorder(
-                            borderSide: BorderSide(color: Colors.white),
+                            borderRadius: BorderRadius.circular(12),
+                            borderSide: BorderSide(color: Colors.grey[300]!),
                           ),
-
-                          // color de la casilla
                           filled: true,
-                          fillColor: Colors.black,
-
-                          // texto de guia (label)
-                          labelStyle: TextStyle(
-                            color: Colors.grey[300],
-                            fontSize: 14,
+                          fillColor: Colors.grey[50],
+                          labelStyle: TextStyle(color: Colors.grey[600], fontSize: 18),
+                          focusedBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(12),
+                            borderSide: const BorderSide(color: Colors.redAccent, width: 2),
                           ),
-
-                          // linea de abajo al escribir
-                          focusedBorder: UnderlineInputBorder(
-                            borderSide: BorderSide(color: Colors.red),
-                          ),
+                          errorStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                          errorMaxLines: 2,
                         ),
                         validator: (value) {
-                          if (value == null) {
-                            return "Por favor, es importante que agrege una contraseña";
+                          if (value == null || value.isEmpty) {
+                            return "Por favor, agrege una contraseña";
                           }
                           return null;
                         },
                       ),
+                      const SizedBox(height: 35),
+                      SizedBox(
+                        width: double.infinity,
+                        height: 60,
+                        child: ElevatedButton(
+                          onPressed: () async {
+                            if (_formKey.currentState!.validate()) {
+                              try {
+                                // simplemente iniciamos sesion mediante el email y contraseña
+                                // importante el await para evitar problemas si la conexión es lenta
+                                await FirebaseAuth.instance.signInWithEmailAndPassword(
+                                  email: _emailController.text.trim(),
+                                  password: _passwordController.text.trim(),
+                                );
 
-                      SizedBox(height: 20),
+                                // cargamos los datos para que el resto de la app funcione
+                                await shopProvider.getUser();
 
-                      // Botón para iniciar sesión
-                      ElevatedButton.icon(
-                        onPressed: () async {
-                          if (_formKey.currentState!.validate()) {
-                            try {
-                              // simplemente iniciamos sesion mediante el email y contraseña
-                              // importante el await para evitar problemas si la conexión es lenta
-                              await FirebaseAuth.instance
-                                  .signInWithEmailAndPassword(
-                                email: _emailController.text.trim(),
-                                password: _passwordController.text.trim(),
-                              );
+                              } on FirebaseAuthException catch (e) {
+                                String mensajeError = "No se ha podido iniciar sesión";
 
-                              // una vez ha salido bien, indicamos que el usuario está registrado
-                              // haciendo que vayamos a la aplicación automaticamente
-                              // widget.loginUser();
-                            } on FirebaseAuthException catch (e) {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(
-                                  content: Text(
-                                    "No se ha podido iniciar sesión",
-                                    style: TextStyle(color: Colors.red),
-                                  ),
-                                ),
-                              );
-                            }
-                          }
-                        },
-                        label: Text("Iniciar sesión"),
-                      ),
-
-                      SizedBox(height: 30),
-
-                      // Botón para registrar al usuario
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                        children: [
-                          Text("¿Eres nuevo? ¡Resgístrate!"),
-
-                          ElevatedButton.icon(
-                            onPressed: () async {
-                              if (_formKey.currentState!.validate()) {
-                                try {
-                                  // Creamos el usuario y guardamos sus credenciales (clave)
-                                  UserCredential userCredential =
-                                  await FirebaseAuth.instance
-                                      .createUserWithEmailAndPassword(
-                                      email: _emailController.text.trim(),
-                                      password: _passwordController.text.trim());
-
-                                  // Guardamos al usuario en la base de datos
-                                  // accedemos a la coleccion users y guardamos al usuario [.doc(...)]
-                                  // para guardar al usuario creamos el documento sus credenciales únicas
-                                  // además especificamos los campos que va a tener este documento/usuario
-                                  // (en nuestro caso --> email y fecha de registro)
-                                  // importante el await para evitar problemas si la conexión es lenta
-                                  await FirebaseFirestore.instance
-                                      .collection("users")
-                                      .doc(userCredential.user!.uid)
-                                      .set({
-                                    "email": _emailController.text.trim(),
-                                    "registration_date": DateTime.now(),
-                                  });
-                                  // una vez ha salido bien, indicamos que el usuario está registrado
-                                  // haciendo que vayamos a la aplicación automaticamente
-                                  // widget.loginUser();
-                                } on FirebaseAuthException catch (e) {
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    SnackBar(
-                                      content: Text(
-                                        "No se ha podido registrar el usuario",
-                                        style: TextStyle(color: Colors.red),
-                                      ),
-                                    ),
-                                  );
+                                if (e.code == 'user-not-found' || e.code == 'invalid-credential') {
+                                  mensajeError = "El usuario no existe o los datos son incorrectos";
+                                } else if (e.code == 'wrong-password') {
+                                  mensajeError = "La contraseña no es correcta";
+                                } else if (e.code == 'network-request-failed') {
+                                  mensajeError = "No hay conexión a internet";
                                 }
+
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    content: Text(mensajeError, style: const TextStyle(color: Colors.white, fontSize: 18)),
+                                    backgroundColor: Colors.redAccent[700],
+                                  ),
+                                );
                               }
-                            },
-                            label: Text("Registrar"),
+                            }
+                          },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.redAccent[700],
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                          ),
+                          child: const Text("Iniciar sesión", style: TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.bold)),
+                        ),
+                      ),
+                      const SizedBox(height: 30),
+                      Column(
+                        children: [
+                          Text("¿Eres nuevo? ¡Resgístrate!", style: TextStyle(color: Colors.grey[700], fontSize: 26)),
+                          const SizedBox(height: 15),
+                          SizedBox(
+                            width: double.infinity,
+                            height: 60,
+                            child: OutlinedButton(
+                              onPressed: () async {
+                                if (_formKey.currentState!.validate()) {
+                                  try {
+                                    // Creamos el usuario y guardamos sus credenciales (clave)
+                                    UserCredential userCredential = await FirebaseAuth.instance
+                                        .createUserWithEmailAndPassword(
+                                        email: _emailController.text.trim(),
+                                        password: _passwordController.text.trim());
+
+                                    // Guardamos al usuario en la base de datos
+                                    // accedemos a la coleccion users y guardamos al usuario [.doc(...)]
+                                    // para guardar al usuario creamos el documento sus credenciales únicas
+                                    // además especificamos los campos que va a tener este documento/usuario
+                                    // (en nuestro caso --> email y fecha de registro)
+                                    // importante el await para evitar problemas si la conexión es lenta
+                                    await FirebaseFirestore.instance
+                                        .collection("users")
+                                        .doc(userCredential.user!.uid)
+                                        .set({
+                                      "email": _emailController.text.trim(),
+                                      "registration_date": DateTime.now(),
+                                      "totalTickets": 0,
+                                      "goldenTickets": 0,
+                                      "minutes_to_win_ticket": 25,
+                                      "stickersCollection": [],
+                                    });
+
+                                    // una vez ha salido bien, indicamos que el usuario está registrado
+                                    // haciendo que vayamos a la aplicación automaticamente
+                                    await shopProvider.getUser();
+
+                                  } on FirebaseAuthException catch (e) {
+                                    String mensajeError = "No se ha podido registrar el usuario";
+
+                                    if (e.code == 'email-already-in-use') {
+                                      mensajeError = "Este correo ya está registrado";
+                                    } else if (e.code == 'weak-password') {
+                                      mensajeError = "La contraseña es muy débil";
+                                    } else if (e.code == 'network-request-failed') {
+                                      mensajeError = "No hay conexión a internet";
+                                    }
+
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                      SnackBar(
+                                        content: Text(mensajeError, style: const TextStyle(color: Colors.white, fontSize: 18)),
+                                        backgroundColor: Colors.redAccent[700],
+                                      ),
+                                    );
+                                  }
+                                }
+                              },
+                              style: OutlinedButton.styleFrom(
+                                side: BorderSide(color: Colors.redAccent[700]!, width: 2.5),
+                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                              ),
+                              child: Text("Registrar", style: TextStyle(color: Colors.redAccent[700], fontWeight: FontWeight.bold, fontSize: 22)),
+                            ),
                           ),
                         ],
                       ),

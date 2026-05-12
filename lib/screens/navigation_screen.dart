@@ -12,8 +12,8 @@ class NavigationScreen extends StatefulWidget {
 }
 
 class _NavigationScreenState extends State<NavigationScreen> {
-  // pantalla en la que estamos
-  var indiceActual = 0;
+  // pantalla en la que estamos (empezamos en la de focus)
+  var indiceActual = 1;
 
   // lista de pantallas
   List<Widget> listaPantallas = [ArcadeScreen(), FocusScreen(), ShopScreen()];

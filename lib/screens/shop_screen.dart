@@ -47,6 +47,14 @@ class _ShopScreenState extends State<ShopScreen> {
 
   @override
   Widget build(BuildContext context) {
+
+    final user = context.watch<ShopProvider>().currentUser;
+
+    if (user == null) {
+      // Mientras carga, enseña un circulito de carga
+      return  Center(child: CircularProgressIndicator());
+    }
+
     // Usamos un Scaffold interno para poder usar el floatingActionButton abajo a la derecha
     return Scaffold(
       backgroundColor: Colors.transparent, // Para que mantenga el fondo de tu app
@@ -68,7 +76,7 @@ class _ShopScreenState extends State<ShopScreen> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
-                    // Ahora se actualiza automáticamente gracias al Consumer
+                    // la cantidad de tickets seactualiza  automáticamente gracias al Consumer
                     Text(
                       "¡Tienes ${shopProvider.currentUser?.totalTickets ?? 0} tickets!",
                       style: const TextStyle(fontSize: 30, fontWeight: FontWeight.bold, color: Colors.white),
@@ -95,12 +103,12 @@ class _ShopScreenState extends State<ShopScreen> {
                   itemBuilder: (context, index) {
                     Product currentProduct = shopProvider.products[index];
 
-                    // TICKET DE cada PRODUCTO
+                    // TICKET de cada producto
                     return Stack(
                       // Usamos stack para añadir las muescas laterales del ticket
                       clipBehavior: Clip.none,
                       children: [
-                        // Sombra sólida de abajo a la derecha
+                        // Sombra de abajo a la derecha
                         Positioned(top: 4, left: 4, right: -4, bottom: -4, child: Container(color: Colors.black)),
                         DottedBorder(
                           color: Colors.black,
@@ -118,7 +126,7 @@ class _ShopScreenState extends State<ShopScreen> {
                                 context: context,
                                 builder: (context) {
                                   return AlertDialog(
-                                    title: const Text("Cambiar color del ticket"),
+                                    title: Text("Cambiar color del ticket"),
                                     content: SingleChildScrollView(
                                       child: Column(
                                         mainAxisSize: MainAxisSize.min,
@@ -129,7 +137,7 @@ class _ShopScreenState extends State<ShopScreen> {
                                             showLabel: false,
                                             pickerAreaHeightPercent: 0.7,
                                           ),
-                                          const SizedBox(height: 28),
+                                          SizedBox(height: 28),
                                           Row(
                                             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                                             children: [
@@ -138,15 +146,15 @@ class _ShopScreenState extends State<ShopScreen> {
                                                   shopProvider.updateProductColor(currentProduct, selectedColor);
                                                   Navigator.pop(context);
                                                 },
-                                                child: const Text("Guardar"),
+                                                child: Text("Guardar"),
                                               ),
                                               ElevatedButton.icon(
                                                 onPressed: () {
                                                   shopProvider.deleteProduct(currentProduct);
                                                   Navigator.pop(context);
                                                 },
-                                                label: const Text("Eliminar"),
-                                                icon: const Icon(Icons.delete, size: 16),
+                                                label: Text("Eliminar"),
+                                                icon: Icon(Icons.delete, size: 16),
                                               ),
                                             ],
                                           ),
@@ -158,7 +166,7 @@ class _ShopScreenState extends State<ShopScreen> {
                               );
                             },
                             child: Card(
-                              shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.zero),
                               // bordes rectos
                               margin: EdgeInsets.zero,
                               elevation: 0,
@@ -170,7 +178,7 @@ class _ShopScreenState extends State<ShopScreen> {
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
                                       Padding(
-                                        padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                                        padding: EdgeInsets.symmetric(horizontal: 8.0),
                                         child: FittedBox(
                                           // Para que el texto se ajuste al ancho
                                           fit: BoxFit.scaleDown,
@@ -185,15 +193,14 @@ class _ShopScreenState extends State<ShopScreen> {
                                           ),
                                         ),
                                       ),
-                                      // Una línea divisoria interna le da mucha estética
                                       Container(
-                                        margin: const EdgeInsets.symmetric(vertical: 4, horizontal: 20),
+                                        margin: EdgeInsets.symmetric(vertical: 4, horizontal: 20),
                                         height: 1,
                                         color: Colors.black26,
                                       ),
                                       Text(
                                         "${currentProduct.price} 🎟️",
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                           color: Colors.black,
                                           fontSize: 22,
                                           fontWeight: FontWeight.w900,
@@ -212,29 +219,29 @@ class _ShopScreenState extends State<ShopScreen> {
                 ),
               ),
 
-              // Botón inferior para añadir producto
+              // Botón de abajo para añadir producto
               Padding(
-                padding: const EdgeInsets.all(12.0),
+                padding: EdgeInsets.all(12.0),
                 child: SizedBox(
                   width: double.infinity,
                   child: ElevatedButton.icon(
                     onPressed: () {
                       buttonAddTicket();
                     },
-                    label: const Padding(
+                    label: Padding(
                       padding: EdgeInsets.all(8.0),
                       child: Text(
                         "Añadir producto",
                         style: TextStyle(fontSize: 30, color: Colors.black, fontWeight: FontWeight.bold),
                       ),
                     ),
-                    icon: const Icon(Icons.add_box, color: Colors.black, size: 30),
+                    icon: Icon(Icons.add_box, color: Colors.black, size: 30),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.yellowAccent,
-                      elevation: 0, // Quitamos la elevación nativa para que no choque con nuestro estilo
+                      elevation: 0,
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(0), // Recto como los tickets
-                        side: const BorderSide(width: 4, color: Colors.black),
+                        borderRadius: BorderRadius.circular(0),
+                        side: BorderSide(width: 4, color: Colors.black),
                       ),
                     ),
                   ),
@@ -275,9 +282,9 @@ class _ShopScreenState extends State<ShopScreen> {
           backgroundColor: Colors.yellow[100],
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20),
-            side: const BorderSide(color: Colors.black, width: 4),
+            side: BorderSide(color: Colors.black, width: 4),
           ),
-          title: const Row(
+          title: Row(
             children: [
               Icon(Icons.timer, color: Colors.black),
               SizedBox(width: 10),
@@ -287,12 +294,12 @@ class _ShopScreenState extends State<ShopScreen> {
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Text(
+              Text(
                 "¿A cuántos minutos equivale 1 ticket?",
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 16, color: Colors.black87),
               ),
-              const SizedBox(height: 20),
+              SizedBox(height: 20),
               Container(
                 height: 120,
                 decoration: BoxDecoration(
@@ -315,7 +322,7 @@ class _ShopScreenState extends State<ShopScreen> {
                 Expanded(
                   child: TextButton(
                     onPressed: () => Navigator.pop(context),
-                    child: const Text(
+                    child: Text(
                       "CANCELAR",
                       style: TextStyle(color: Colors.red, fontWeight: FontWeight.bold),
                     ),
@@ -328,7 +335,7 @@ class _ShopScreenState extends State<ShopScreen> {
                       Navigator.pop(context);
                     },
                     style: ElevatedButton.styleFrom(backgroundColor: Colors.black, foregroundColor: Colors.white),
-                    child: const Text("GUARDAR"),
+                    child: Text("GUARDAR"),
                   ),
                 ),
               ],
@@ -353,9 +360,9 @@ class _ShopScreenState extends State<ShopScreen> {
               backgroundColor: Colors.yellow[100],
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(20),
-                side: const BorderSide(color: Colors.black, width: 4),
+                side: BorderSide(color: Colors.black, width: 4),
               ),
-              title: const Row(
+              title: Row(
                 children: [
                   Icon(Icons.stars, color: Colors.orange, size: 30),
                   SizedBox(width: 10),
@@ -369,26 +376,26 @@ class _ShopScreenState extends State<ShopScreen> {
                     // elegir el nombre
                     TextFormField(
                       controller: _controllerProductName,
-                      style: const TextStyle(color: Colors.black, fontSize: 16, fontWeight: FontWeight.bold),
+                      style: TextStyle(color: Colors.black, fontSize: 16, fontWeight: FontWeight.bold),
                       decoration: InputDecoration(
                         hintText: "Escribe el premio...",
                         filled: true,
                         fillColor: Colors.white,
-                        prefixIcon: const Icon(Icons.shopping_bag, color: Colors.black),
+                        prefixIcon: Icon(Icons.shopping_bag, color: Colors.black),
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(color: Colors.black, width: 2),
+                          borderSide: BorderSide(color: Colors.black, width: 2),
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(color: Colors.red, width: 3),
+                          borderSide: BorderSide(color: Colors.red, width: 3),
                         ),
                       ),
                     ),
-                    const SizedBox(height: 25),
+                    SizedBox(height: 25),
 
-                    const Text("¿CUÁNTO COSTARÁ?", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-                    const SizedBox(height: 10),
+                    Text("¿CUÁNTO COSTARÁ?", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                    SizedBox(height: 10),
 
                     // elegir el precio
                     Container(
@@ -460,7 +467,7 @@ class _ShopScreenState extends State<ShopScreen> {
           backgroundColor: Colors.yellow[100],
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20),
-            side: const BorderSide(color: Colors.black, width: 4), // Borde grueso estilo cómic
+            side:  BorderSide(color: Colors.black, width: 4),
           ),
           title: Column(
             children: [
