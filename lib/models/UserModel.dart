@@ -4,6 +4,7 @@ class UserModel {
   final int totalTickets;
   final int minutesToWinTickets;
   final int goldenTickets;
+  final List<int> stickersCollection;
 
   UserModel({
     required this.id,
@@ -11,6 +12,7 @@ class UserModel {
     this.totalTickets = 0,
     this.minutesToWinTickets = 60,
     this.goldenTickets = 0,
+    this.stickersCollection = const [],
   });
 
   // convertimos el usuario que nos llega de la base de datos a objeto
@@ -18,20 +20,22 @@ class UserModel {
     return UserModel(
       id: json['id'] ?? '',
       email: json['email'] ?? '',
-      totalTickets: json['total_tickets'] ?? 0,
+      totalTickets: json['totalTickets'] ?? 0,
       minutesToWinTickets: json["minutes_to_win_ticket"] ?? 60,
-      goldenTickets: json['golden_tickets'] ?? 0,
+      goldenTickets: json['goldenTickets'] ?? 0,
+      stickersCollection: List<int>.from(json['stickersCollection'] ?? []),
     );
   }
 
-  // Convertir de objeto a Map para guardar
+  // Convertir de objeto a Map para guardarlo
   Map<String, dynamic> toJson() {
     return {
       'id': id,
       'email': email,
-      'total_tickets': totalTickets, // Corregido el nombre (era total_ickets)
-      'minutes_to_win_ticket': minutesToWinTickets, // Agregado para que no se pierda al guardar
-      'golden_tickets': goldenTickets
+      'totalTickets': totalTickets,
+      'minutes_to_win_ticket': minutesToWinTickets,
+      'goldenTickets': goldenTickets,
+      "stickersCollection": stickersCollection,
     };
   }
 }
