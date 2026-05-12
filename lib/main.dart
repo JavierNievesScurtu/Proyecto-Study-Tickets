@@ -4,6 +4,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:study_tickets/firebase_options.dart';
+import 'package:study_tickets/providers/FocusProvider.dart';
 import 'package:study_tickets/providers/ShopProvider.dart';
 import 'package:study_tickets/screens/login_screen.dart';
 import 'package:study_tickets/screens/navigation_screen.dart';
@@ -48,10 +49,12 @@ Future<void> main() async {
 
   // envolvermos en runApp para que el Provider funcione
   runApp(
-    ChangeNotifierProvider(
-      // provider
-      create: (BuildContext context) => ShopProvider(),
-      // nuestra app
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => ShopProvider()..getUser()),
+        // ¡ESTO ES LO QUE TE FALTA!
+        ChangeNotifierProvider(create: (_) => FocusProvider()),
+      ],
       child: StudyTickets(),
     ),
   );

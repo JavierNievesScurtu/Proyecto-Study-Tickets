@@ -12,7 +12,20 @@
           "package_name": "com.example.study_tickets"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "535693238382-5b8n6rv9ugsts0rsecoqj71jgjm2e2vj.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.study_tickets",
+            "certificate_hash": "47b655b5f0c3ab6d54274d10aa08ef637c89d870"
+          }
+        },
+        {
+          "client_id": "535693238382-rr23fl0c5ur0487b2nm0fose0uvgqavu.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyBHOEaEWFo8UbOJ3BRmGHudG764AQ27iSw"
@@ -20,7 +33,19 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "535693238382-rr23fl0c5ur0487b2nm0fose0uvgqavu.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "535693238382-sb6tejhg8ogc3ocng07ri4cjqf73dp06.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.studyTickets"
+              }
+            }
+          ]
         }
       }
     }

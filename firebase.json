@@ -1,1 +1,42 @@
-{"flutter":{"platforms":{"android":{"default":{"projectId":"study-tickets","appId":"1:535693238382:android:1b8ce9a3776e9e1790867f","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"study-tickets","configurations":{"android":"1:535693238382:android:1b8ce9a3776e9e1790867f","ios":"1:535693238382:ios:35428262acbd5b1d90867f","macos":"1:535693238382:ios:35428262acbd5b1d90867f","web":"1:535693238382:web:04672e70c04ea7a590867f","windows":"1:535693238382:web:3243c27faceb498390867f"}}}}}}
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "study-tickets",
+          "appId": "1:535693238382:android:1b8ce9a3776e9e1790867f",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "study-tickets",
+          "configurations": {
+            "android": "1:535693238382:android:1b8ce9a3776e9e1790867f",
+            "ios": "1:535693238382:ios:35428262acbd5b1d90867f",
+            "macos": "1:535693238382:ios:35428262acbd5b1d90867f",
+            "web": "1:535693238382:web:04672e70c04ea7a590867f",
+            "windows": "1:535693238382:web:3243c27faceb498390867f"
+          }
+        }
+      }
+    }
+  },
+  "functions": [
+    {
+      "source": "functions",
+      "codebase": "default",
+      "disallowLegacyRuntimeConfig": true,
+      "ignore": [
+        "node_modules",
+        ".git",
+        "firebase-debug.log",
+        "firebase-debug.*.log",
+        "*.local"
+      ],
+      "predeploy": [
+        "npm --prefix \"$RESOURCE_DIR\" run build"
+      ]
+    }
+  ]
+}
